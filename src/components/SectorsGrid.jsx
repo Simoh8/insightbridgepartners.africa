@@ -1,0 +1,55 @@
+import { Link } from 'react-router-dom'
+import Reveal, { Eyebrow } from './Reveal'
+import { sectors } from '../data/site'
+
+export function SectorsContent({ showHeader = true }) {
+  return (
+    <div className="wrap">
+      {showHeader && (
+        <div className="sec-head">
+          <Reveal>
+            <Eyebrow>Sectors we serve</Eyebrow>
+            <h2>
+              Fourteen sectors, <em>one multidisciplinary team</em>
+            </h2>
+          </Reveal>
+          <Reveal variant="right">
+            <div className="right">
+              Our multidisciplinary approach allows us to respond to complex
+              assignments requiring expertise across multiple sectors.
+            </div>
+          </Reveal>
+        </div>
+      )}
+      <Reveal stagger className="sec-grid">
+        {sectors.map((s, i) => (
+          <div className={`sec-tile${i === 0 ? ' wide' : ''}`} key={s.num}>
+            <div className="bg" style={{ backgroundImage: `url(${s.img})` }} />
+            <span className="idx">{s.num}</span>
+            <div className="content">
+              <h3>{s.title}</h3>
+            </div>
+          </div>
+        ))}
+        <div className="sec-extra-tile">
+          <h3>Working across sectors?</h3>
+          <p>
+            Many of our assignments span multiple sectors. Tell us what you are
+            trying to achieve and we will scope a multidisciplinary team that
+            fits.
+          </p>
+          <Link to="/contact">Talk to us →</Link>
+        </div>
+      </Reveal>
+    </div>
+  )
+}
+
+/** Full section wrapper - used on the home page. */
+export default function SectorsGrid() {
+  return (
+    <section className="sectors" id="sectors">
+      <SectorsContent />
+    </section>
+  )
+}

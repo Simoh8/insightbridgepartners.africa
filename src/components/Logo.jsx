@@ -1,0 +1,25 @@
+/** IBP brand mark - uses the official logo image. */
+export function LogoMark({ size = 36 }) {
+  return (
+    <img
+      src="/logo.png"
+      alt="Insight Bridge Partners"
+      width={size}
+      height={size}
+      style={{ display: 'block', flexShrink: 0 }}
+    />
+  )
+}
+
+/** Full brand lockup: mark + name + descriptor. */
+export function Brand({ small = 'Turning Evidence into Strategy' }) {
+  return (
+    <>
+      <LogoMark />
+      <span>
+        Insight Bridge Partners
+        <small>{small}</small>
+      </span>
+    </>
+  )
+}
