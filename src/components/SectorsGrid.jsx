@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Reveal, { Eyebrow } from './Reveal'
-import { sectors } from '../data/site'
+import OptimizedImage from './OptimizedImage'
+import { sectors, images } from '../data/site'
 
 export function SectorsContent({ showHeader = true }) {
   return (
@@ -22,20 +23,31 @@ export function SectorsContent({ showHeader = true }) {
         </div>
       )}
       <Reveal stagger className="sec-grid">
-        {sectors.map((s, i) => (
-          <Link
-            key={s.num}
-            to="/sectors"
-            className={`sec-tile${i === 0 ? ' wide' : ''}`}
-          >
-            <div className="bg" style={{ backgroundImage: `url(${s.img})` }} />
-            <span className="idx">{s.num}</span>
-            <div className="content">
-              <h3>{s.title}</h3>
-              <p>{s.desc}</p>
-            </div>
-          </Link>
-        ))}
+        {sectors.map((s, i) => {
+          const sectorImg = images.sectors[Object.keys(images.sectors)[i]]
+          return (
+            <Link
+              key={s.num}
+              to="/sectors"
+              className={`sec-tile${i === 0 ? ' wide' : ''}`}
+            >
+              <div className="bg">
+                <OptimizedImage
+                  src={s.img}
+                  srcset={sectorImg?.srcset}
+                  alt={s.title}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  loading="lazy"
+                />
+              </div>
+              <span className="idx">{s.num}</span>
+              <div className="content">
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </div>
+            </Link>
+          )
+        })}
         <div className="sec-extra-tile">
           <h3>Working across sectors?</h3>
           <p>

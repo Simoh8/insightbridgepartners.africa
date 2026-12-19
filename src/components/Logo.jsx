@@ -6,6 +6,8 @@ export function LogoMark({ size = 36 }) {
       alt="Insight Bridge Partners"
       width={size}
       height={size}
+      loading="eager"
+      fetchPriority="high"
       style={{ display: 'block', flexShrink: 0, borderRadius: '6px' }}
     />
   )

@@ -1,6 +1,7 @@
 import Reveal, { Eyebrow, Button, PageHero } from '../components/Reveal'
 import ApproachSteps from '../components/ApproachSteps'
 import CTASection from '../components/CTASection'
+import OptimizedImage from '../components/OptimizedImage'
 import { images, services } from '../data/site'
 
 function ServiceDetail({ s }) {
@@ -43,9 +44,11 @@ function Multidisciplinary() {
       <div className="wrap">
         <div className="feature">
           <Reveal className="feature-img">
-            <img
-              src={images.strategy}
+            <OptimizedImage
+              src={images.strategy.src}
+              srcset={images.strategy.srcset}
               alt="Evidence-driven strategy in African development contexts"
+              sizes="(max-width: 768px) 100vw, 50vw"
             />
             <span className="frame" />
           </Reveal>
@@ -96,7 +99,7 @@ export default function Services() {
         eyebrow="Core service areas"
         title="Six disciplines, <em>one evidence-led partner</em>"
         subtitle="Strategic advisory, programme management, research, monitoring evaluation and learning, organisational development and business advisory - designed around measurable results."
-        image={images.aboutTeam}
+        image={images.aboutTeam.src}
       />
       <ServiceCards />
       <Multidisciplinary />

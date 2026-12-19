@@ -53,9 +53,9 @@ export default function Sectors() {
         eyebrow="Sectors we serve"
         title="Cross-sectoral expertise for <em>complex mandates</em>"
         subtitle="IBP delivers across fourteen sectors - from agriculture and financial services to climate, health, technology and public sector."
-        image={images.sectors.inclusion}
+        image={images.sectors.inclusion.src}
       />
-      <section className="sectors" style={{ paddingTop: 100 }}>
+      <section className="sectors">
         <SectorsContent showHeader={false} />
       </section>
       <SectorNote />

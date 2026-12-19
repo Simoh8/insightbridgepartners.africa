@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import OptimizedImage from './OptimizedImage'
 
 /**
  * Scroll-reveal wrapper. Renders a div (or custom tag) that fades/slides
@@ -89,7 +90,7 @@ export function Button({ children, to, href, variant = 'gold', arrow = true, ...
 }
 
 /** Inner-page hero banner with background image. */
-export function PageHero({ eyebrow, title, subtitle, image, children }) {
+export function PageHero({ eyebrow, title, subtitle, image, imageSrcset, children }) {
   return (
     <div className="page-hero">
       {image && <div className="bg" style={{ backgroundImage: `url(${image})` }} />}

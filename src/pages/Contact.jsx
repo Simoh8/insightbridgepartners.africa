@@ -81,7 +81,7 @@ export default function Contact() {
         eyebrow="Contact"
         title="Let's Turn Your Ideas into <em>Measurable Results</em>"
         subtitle="Contact us to discuss your consultancy needs, upcoming projects or strategic priorities. We will come back to you within two working days."
-        image={images.contact}
+        image={images.contact.src}
       />
       <section style={{ paddingTop: 110, paddingBottom: 130 }}>
         <div className="wrap">

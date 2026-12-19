@@ -7,6 +7,7 @@ import ApproachSteps from '../components/ApproachSteps'
 import ClientsBlock from '../components/ClientsBlock'
 import ImpactStrip from '../components/ImpactStrip'
 import CTASection from '../components/CTASection'
+import OptimizedImage from '../components/OptimizedImage'
 import { about, images, site } from '../data/site'
 
 function HomeHero() {
@@ -37,7 +38,7 @@ function HomeHero() {
         <div
           className="img"
           ref={imgRef}
-          style={{ backgroundImage: `url(${images.hero})` }}
+          style={{ backgroundImage: `url(${images.hero.src})` }}
         />
       </div>
       <div className="hero-inner">
@@ -93,10 +94,12 @@ function WhoWeAre() {
       <div className="wrap">
         <div className="who-grid">
           <Reveal variant="left" className="who-visual">
-            <img
+            <OptimizedImage
               className="main"
-              src={images.who}
+              src={images.who.src}
+              srcset={images.who.srcset}
               alt="Evidence-led collaboration across African contexts"
+              sizes="(max-width: 768px) 100vw, 50vw"
             />
             <div className="tag-card">
               <div className="k">Evidence → Strategy</div>

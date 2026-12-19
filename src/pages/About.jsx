@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Reveal, { Eyebrow, Button, PageHero } from '../components/Reveal'
 import ApproachSteps from '../components/ApproachSteps'
 import CTASection from '../components/CTASection'
+import OptimizedImage from '../components/OptimizedImage'
 import { about, images, services, whyPartner } from '../data/site'
 
 function AboutContent() {
@@ -10,9 +11,11 @@ function AboutContent() {
       <div className="wrap">
         <div className="feature">
           <Reveal className="feature-img">
-            <img
-              src={images.aboutCity}
+            <OptimizedImage
+              src={images.aboutCity.src}
+              srcset={images.aboutCity.srcset}
               alt="Nairobi city centre - IBP's home market"
+              sizes="(max-width: 768px) 100vw, 50vw"
             />
             <span className="frame" />
           </Reveal>
@@ -155,7 +158,7 @@ export default function About() {
         eyebrow="About us"
         title="Multisectoral consultancy, <em>measurable results</em>"
         subtitle="Insight Bridge Partners Ltd (IBP) - strategic advisory, programme management, research, MERL, organisational development and business advisory."
-        image={images.aboutField}
+        image={images.aboutField.src}
       />
       <AboutContent />
       <ServiceAreas />
