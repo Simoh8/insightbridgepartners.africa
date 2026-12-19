@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import emailjs from '@emailjs/browser'
 import { site, services } from '../data/site'
 import { Button } from './Reveal'
@@ -188,6 +189,8 @@ function ServiceDropdown({ id, value, onChange, options, placeholder }) {
  */
 export default function ContactForm() {
   const [sent, setSent] = useState(false)
+  const [showToast, setShowToast] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
   const [loading, setLoading] = useState(false)
   const [form, setForm] = useState({
     name: '',
@@ -197,16 +200,43 @@ export default function ContactForm() {
     message: '',
   })
 
+  useEffect(() => {
+    if (!showToast) return
+    const timer = setTimeout(() => setShowToast(false), 5000)
+    return () => clearTimeout(timer)
+  }, [showToast])
+
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
   const onSubmit = async (e) => {
     e.preventDefault()
+    setSent(false)
+    setErrorMsg('')
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+
+    if (
+      !serviceId ||
+      !templateId ||
+      !publicKey ||
+      serviceId.startsWith('your_') ||
+      templateId.startsWith('your_') ||
+      publicKey.startsWith('your_')
+    ) {
+      setErrorMsg(
+        'Email service is not configured yet. Please check your EmailJS environment variables.'
+      )
+      return
+    }
+
     setLoading(true)
 
     try {
       await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        serviceId,
+        templateId,
         {
           from_name: form.name,
           reply_to: form.email,
@@ -214,13 +244,19 @@ export default function ContactForm() {
           service: form.service,
           message: form.message,
         },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+        { publicKey }
       )
       setSent(true)
+      setShowToast(true)
       setForm({ name: '', email: '', organisation: '', service: '', message: '' })
     } catch (error) {
       console.error('Failed to send email:', error)
-      alert('Failed to send message. Please try again.')
+      const detail = error?.text || error?.message
+      setErrorMsg(
+        detail
+          ? `Failed to send message: ${detail}`
+          : 'Failed to send message. Please try again.'
+      )
     } finally {
       setLoading(false)
     }
@@ -233,6 +269,43 @@ export default function ContactForm() {
           Message sent successfully! We'll get back to you within two working days.
         </div>
       )}
+      {errorMsg && (
+        <div className="form-error" role="alert">
+          {errorMsg}
+        </div>
+      )}
+      {showToast &&
+        createPortal(
+          <div className="toast toast-success" role="status" aria-live="polite">
+            <div className="toast-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path
+                  d="M4 9.2l3.2 3.2L14 5.6"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+            <div className="toast-body">
+              <strong className="toast-title">Message sent</strong>
+              <span className="toast-desc">
+                We&apos;ll get back to you within two working days.
+              </span>
+            </div>
+            <button
+              type="button"
+              className="toast-close"
+              aria-label="Dismiss notification"
+              onClick={() => setShowToast(false)}
+            >
+              ×
+            </button>
+            <div className="toast-progress" aria-hidden="true" />
+          </div>,
+          document.body
+        )}
       <div className="form-row">
         <div className="field">
           <label htmlFor="cf-name">Full name *</label>
