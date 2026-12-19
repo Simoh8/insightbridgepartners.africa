@@ -22,8 +22,8 @@ export default function ClientsBlock() {
               delivery, inform decision-making and drive sustainable results.
             </div>
             <p>
-              From county governments and UN agencies to SACCOs and social
-              enterprises, our clients share one thing: they need decades of
+              From TDB Group and Mastercard Foundation to county governments and
+              SACCOs, our clients share one thing: they need 17+ years of
               specialist expertise that delivers measurable results.
             </p>
           </Reveal>

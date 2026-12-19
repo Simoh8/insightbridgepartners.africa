@@ -14,7 +14,7 @@ function ContactInfo() {
           Contact us to discuss your consultancy needs, upcoming projects or
           strategic priorities. Whether you are a government ministry, an
           international agency, an NGO, a financial institution or a
-          private-sector enterprise, {site.name} brings decades of specialist
+          private-sector enterprise, {site.name} brings 17+ years of specialist
           expertise and is ready to partner with you.
         </p>
         <div className="contact-channel">
@@ -80,7 +80,7 @@ export default function Contact() {
       <PageHero
         eyebrow="Contact"
         title="Let's Turn Your Ideas into <em>Measurable Results</em>"
-        subtitle="Contact us to discuss your consultancy needs, upcoming projects or strategic priorities. With decades of specialist experience, we will come back to you within two working days."
+        subtitle="Contact us to discuss your consultancy needs, upcoming projects or strategic priorities. With 17+ years of specialist experience, we will come back to you within two working days."
         image={images.contact.src}
       />
       <section style={{ paddingTop: 110, paddingBottom: 130 }}>

@@ -47,7 +47,7 @@ function HomeHero() {
             <div>
               <span className="hero-eyebrow">
                 <span className="line" />
-                Multisectoral consultancy with decades of specialist expertise
+                Multisectoral consultancy with 17+ years of specialist expertise
               </span>
               <h1 className="hero-title">
                 <span className="line-w">
@@ -65,7 +65,7 @@ function HomeHero() {
             </div>
             <div className="hero-side">
               <p className="hero-sub">
-                {site.legalName} brings decades of specialist expertise to
+                {site.legalName} brings 17+ years of specialist expertise to
                 complex mandates across public and private sectors. From
                 end-to-end strategy development and implementation for private
                 sector clients, to large-scale public sector programmes and
@@ -124,7 +124,7 @@ function WhoWeAre() {
               <p>{about.approach}</p>
               <p>
                 <strong style={{ color: 'var(--navy)' }}>{about.focus}</strong>
-                with multidisciplinary teams bringing  years of
+                with multidisciplinary teams bringing 17+ years of
                 hands-on specialist experience across programme management,
                 MERL, strategy, research, capacity building and private-sector
                 advisory.

@@ -118,7 +118,7 @@ function WhyPartner() {
             </h2>
             <p style={{ color: 'var(--slate)', fontSize: 16, lineHeight: 1.85 }}>
               Our multidisciplinary model gives clients flexible access to the
-              right expertise at the right time, with decades of specialist
+              right expertise at the right time, with 17+ years of specialist
               experience, backed by the accountability of a single, integrated
               consultancy.
             </p>
@@ -157,8 +157,8 @@ export default function About() {
     <>
       <PageHero
         eyebrow="About us"
-        title="Decades of specialist expertise, <em>measurable results</em>"
-        subtitle="Insight Bridge Partners Ltd (IBP) -  years of hands-on experience across programme management, MERL, strategy, research, organisational development and private sector advisory."
+        title="17+ years of specialist expertise, <em>measurable results</em>"
+        subtitle="Insight Bridge Partners Ltd (IBP) - 17+ years of hands-on experience across programme management, MERL, strategy, research, organisational development and private sector advisory."
         image={images.aboutField.src}
       />
       <AboutContent />

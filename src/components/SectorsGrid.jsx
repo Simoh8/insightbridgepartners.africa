@@ -16,7 +16,7 @@ export function SectorsContent({ showHeader = true }) {
           </Reveal>
           <Reveal variant="right">
             <div className="right">
-              Our multidisciplinary approach with decades of specialist
+              Our multidisciplinary approach with 17+ years of specialist
               experience allows us to respond to complex assignments requiring
               expertise across multiple sectors.
             </div>
@@ -52,7 +52,7 @@ export function SectorsContent({ showHeader = true }) {
         <div className="sec-extra-tile">
           <h3>Working across sectors?</h3>
           <p>
-            Many of our assignments span multiple sectors. With decades of
+            Many of our assignments span multiple sectors. With 17+ years of
             specialist experience, tell us what you are trying to achieve and
             we will scope a multidisciplinary team that fits.
           </p>

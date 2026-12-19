@@ -17,7 +17,7 @@ export default function Footer() {
             </Link>
             <p>
               {site.legalName} is a multisectoral management and development
-              consultancy with decades of specialist experience providing strategic
+              consultancy with 17+ years of specialist experience providing strategic
               advisory, programme management, research, MERL, organisational
               development and business advisory services.
             </p>

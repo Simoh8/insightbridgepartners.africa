@@ -14,7 +14,7 @@ export default function CTASection() {
           <p>
             Whether you are seeking strategic advisory, programme management,
             research, organisational strengthening or business transformation,
-            {site.name} brings decades of specialist expertise and is ready to
+            {site.name} brings 17+ years of specialist expertise and is ready to
             partner with you.
           </p>
           <Button to="/contact">Contact us today</Button>

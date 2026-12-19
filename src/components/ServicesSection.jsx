@@ -34,7 +34,7 @@ export function ServicesHead() {
       <Reveal variant="right">
         <p>
           From programme delivery and MERL to strategy, research and
-          private-sector advisory, with decades of specialist experience, every
+          private-sector advisory, with 17+ years of specialist experience, every
           engagement is designed around measurable results.
         </p>
       </Reveal>
