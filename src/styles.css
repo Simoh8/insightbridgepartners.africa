@@ -1001,9 +1001,15 @@ h1.hero-title em {
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
+.sec-grid > * {
+  min-width: 0;
+}
 .sec-tile {
   position: relative;
-  height: 320px;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  height: 100%;
   overflow: hidden;
   cursor: pointer;
   background: var(--navy);
@@ -1033,15 +1039,15 @@ h1.hero-title em {
   inset: 0;
   background: linear-gradient(
     0deg,
-    rgba(23, 41, 75, 0.92) 0%,
-    rgba(23, 41, 75, 0.3) 60%,
-    rgba(23, 41, 75, 0.1) 100%
+    rgba(23, 41, 75, 0.94) 0%,
+    rgba(23, 41, 75, 0.68) 55%,
+    rgba(23, 41, 75, 0.3) 100%
   );
 }
 .sec-tile .content {
-  position: absolute;
-  inset: 0;
-  padding: 32px;
+  position: relative;
+  flex: 1;
+  padding: 64px 32px 32px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -2323,6 +2329,28 @@ h2,
   .grid-3,
   .grid-4 {
     grid-template-columns: 1fr;
+  }
+  .sec-tile.wide {
+    grid-column: auto;
+  }
+  .sec-tile {
+    min-height: 280px;
+  }
+  .sec-tile .content {
+    padding: 56px 24px 24px;
+  }
+  .sec-tile .idx {
+    top: 20px;
+    right: 24px;
+  }
+  .sec-tile h3 {
+    font-size: 21px;
+  }
+  .sec-tile p {
+    margin-bottom: 0;
+  }
+  .sec-extra-tile {
+    padding: 28px 24px;
   }
   .sec-head {
     flex-direction: column;
