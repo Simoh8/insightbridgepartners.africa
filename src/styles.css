@@ -1395,6 +1395,8 @@ h1.hero-title em {
   background-position: center;
   opacity: 0.12;
   filter: grayscale(0.4);
+  pointer-events: none;
+  z-index: 0;
 }
 .cta::after {
   content: '';
@@ -1406,9 +1408,12 @@ h1.hero-title em {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
 }
 .cta-inner {
   position: relative;
+  z-index: 1;
   max-width: 760px;
   margin: 0 auto;
 }

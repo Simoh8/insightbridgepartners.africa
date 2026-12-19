@@ -4,7 +4,7 @@ import { images, site } from '../data/site'
 export default function CTASection() {
   return (
     <section className="cta" id="contact">
-      <div className="bg" style={{ backgroundImage: `url(${images.cta})` }} />
+      <div className="bg" style={{ backgroundImage: `url(${images.cta.src})` }} />
       <div className="wrap">
         <Reveal className="cta-inner">
           <Eyebrow dark>Let's talk</Eyebrow>
