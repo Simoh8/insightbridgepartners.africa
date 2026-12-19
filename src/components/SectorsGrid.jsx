@@ -23,13 +23,18 @@ export function SectorsContent({ showHeader = true }) {
       )}
       <Reveal stagger className="sec-grid">
         {sectors.map((s, i) => (
-          <div className={`sec-tile${i === 0 ? ' wide' : ''}`} key={s.num}>
+          <Link
+            key={s.num}
+            to="/sectors"
+            className={`sec-tile${i === 0 ? ' wide' : ''}`}
+          >
             <div className="bg" style={{ backgroundImage: `url(${s.img})` }} />
             <span className="idx">{s.num}</span>
             <div className="content">
               <h3>{s.title}</h3>
+              <p>{s.desc}</p>
             </div>
-          </div>
+          </Link>
         ))}
         <div className="sec-extra-tile">
           <h3>Working across sectors?</h3>

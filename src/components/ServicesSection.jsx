@@ -1,4 +1,5 @@
 import Reveal, { Eyebrow } from './Reveal'
+import { Link } from 'react-router-dom'
 import { services } from '../data/site'
 
 /** Editorial service rows - used on the home page. */
@@ -6,7 +7,7 @@ export function ServicesList() {
   return (
     <Reveal stagger className="svc-list">
       {services.map((s) => (
-        <div className="svc-row" key={s.num}>
+        <Link key={s.num} to={`/services#service-${s.num}`} className="svc-row">
           <div className="svc-num">{s.num}</div>
           <div className="svc-title">
             <h3>{s.title}</h3>
@@ -14,7 +15,7 @@ export function ServicesList() {
           <div className="svc-desc">{s.desc}</div>
           <div className="svc-tags">{s.tags}</div>
           <div className="svc-arrow">→</div>
-        </div>
+        </Link>
       ))}
     </Reveal>
   )

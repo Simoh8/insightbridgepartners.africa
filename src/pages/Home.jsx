@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal, { Eyebrow, Button } from '../components/Reveal'
-import StatRail from '../components/StatRail'
 import { ServicesHead, ServicesList } from '../components/ServicesSection'
 import SectorsGrid from '../components/SectorsGrid'
 import ApproachSteps from '../components/ApproachSteps'
@@ -175,7 +174,6 @@ export default function Home() {
   return (
     <>
       <HomeHero />
-      <StatRail />
       <WhoWeAre />
       <ServicesSection />
       <SectorsGrid />

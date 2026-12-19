@@ -29,6 +29,8 @@ html {
   text-rendering: optimizeLegibility;
   font-optical-sizing: auto;
   overflow-x: hidden;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
   width: 100%;
 }
 
@@ -40,6 +42,8 @@ body {
   font-weight: 400;
   font-size: 17px;
   overflow-x: hidden;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
   width: 100%;
   max-width: 100vw;
 }
@@ -98,8 +102,8 @@ section[id] {
   opacity: 0;
   transform: translateY(40px);
   transition:
-    opacity 0.5s var(--ease-out),
-    transform 0.5s var(--ease-out);
+    opacity 0.1s var(--ease-out),
+    transform 0.1s var(--ease-out);
 }
 [data-reveal].in {
   opacity: 1;
@@ -464,6 +468,7 @@ header.over-hero:not(.scrolled) .burger:active {
 .btn-dark {
   background: var(--navy);
   color: #fff;
+  overflow: hidden;
 }
 .btn-dark::before {
   content: '';
@@ -749,6 +754,7 @@ h1.hero-title em {
 /* ---------- Who we are ---------- */
 .who {
   background: var(--ivory);
+  padding-top: 40px;
 }
 .who-grid {
   display: grid;
@@ -875,7 +881,7 @@ h1.hero-title em {
 }
 .svc-row {
   display: grid;
-  grid-template-columns: 70px 1fr 1.3fr 180px;
+  grid-template-columns: 70px 1fr 1.3fr 180px 40px;
   gap: 36px;
   align-items: center;
   padding: 44px 0;
@@ -883,6 +889,8 @@ h1.hero-title em {
   position: relative;
   cursor: pointer;
   transition: padding 0.45s var(--ease);
+  text-decoration: none;
+  color: inherit;
 }
 .svc-row:last-child {
   border-bottom: 1px solid var(--line);
@@ -907,6 +915,7 @@ h1.hero-title em {
 }
 .svc-row:hover {
   padding-left: 24px;
+  text-decoration: none;
 }
 .svc-num {
   font-family: var(--serif);
@@ -944,19 +953,17 @@ h1.hero-title em {
   color: var(--gold);
 }
 .svc-arrow {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%) translateX(-20px);
-  opacity: 0;
   color: var(--gold);
   font-size: 22px;
   transition: all 0.5s var(--ease);
+  opacity: 0;
+  transform: translateX(-10px);
+  position: relative;
   z-index: 1;
 }
 .svc-row:hover .svc-arrow {
   opacity: 1;
-  transform: translateY(-50%) translateX(0);
+  transform: translateX(0);
 }
 
 /* ---------- Sectors ---------- */
@@ -1001,6 +1008,8 @@ h1.hero-title em {
   cursor: pointer;
   background: var(--navy);
   border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
 }
 .sec-tile .bg {
   position: absolute;
@@ -1049,44 +1058,15 @@ h1.hero-title em {
   font-size: 24px;
   font-weight: 500;
   margin-bottom: 10px;
-  transform: translateY(8px);
-  transition: transform 0.5s var(--ease);
 }
-.sec-tile:hover h3 {
-  transform: translateY(0);
+.sec-tile:hover {
+  text-decoration: none;
 }
 .sec-tile p {
   font-size: 13.5px;
   color: rgba(255, 255, 255, 0.78);
   line-height: 1.65;
-  max-height: 0;
-  overflow: hidden;
-  transition:
-    max-height 0.5s var(--ease),
-    margin 0.5s var(--ease);
-}
-.sec-tile:hover p {
-  max-height: 120px;
   margin-bottom: 14px;
-}
-.sec-tile .tags {
-  display: flex;
-  gap: 8px;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: all 0.5s var(--ease) 0.05s;
-}
-.sec-tile:hover .tags {
-  opacity: 1;
-  transform: translateY(0);
-}
-.sec-tile .tags span {
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold-soft);
-  padding: 4px 10px;
-  border: 1px solid rgba(181, 150, 53, 0.4);
 }
 .sec-tile.wide {
   grid-column: span 2;

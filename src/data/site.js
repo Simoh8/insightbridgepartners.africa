@@ -240,20 +240,20 @@ export const services = [
 ]
 
 export const sectors = [
-  { num: '01', title: 'Agriculture & Food Systems', img: images.sectors.agriculture },
-  { num: '02', title: 'Aquaculture & Fisheries', img: images.sectors.aquaculture },
-  { num: '03', title: 'Financial Services, Banking & Insurance', img: images.sectors.finance },
-  { num: '04', title: 'Education & TVET', img: images.sectors.education },
-  { num: '05', title: 'Health & Health Systems', img: images.sectors.health },
-  { num: '06', title: 'Climate Change & Environmental Sustainability', img: images.sectors.climate },
-  { num: '07', title: 'Gender, Youth & Social Inclusion', img: images.sectors.inclusion },
-  { num: '08', title: 'Humanitarian Assistance & Resilience', img: images.sectors.humanitarian },
-  { num: '09', title: 'Water, Sanitation & Infrastructure', img: images.sectors.water },
-  { num: '10', title: 'Manufacturing, Trade & Enterprise Development', img: images.sectors.trade },
-  { num: '11', title: 'Technology & Digital Transformation', img: images.sectors.technology },
-  { num: '12', title: 'Tourism & Hospitality', img: images.sectors.tourism },
-  { num: '13', title: 'Government & Public Sector', img: images.sectors.government },
-  { num: '14', title: 'International Development & Philanthropy', img: images.sectors.development },
+  { num: '01', title: 'Agriculture & Food Systems', desc: 'Strengthening agricultural value chains and food security across African markets.', img: images.sectors.agriculture },
+  { num: '02', title: 'Aquaculture & Fisheries', desc: 'Sustainable fisheries management and aquaculture development for food systems resilience.', img: images.sectors.aquaculture },
+  { num: '03', title: 'Financial Services, Banking & Insurance', desc: 'Financial inclusion, digital finance, and risk management across emerging markets.', img: images.sectors.finance },
+  { num: '04', title: 'Education & TVET', desc: 'Skills development, curriculum reform, and technical vocational education for employability.', img: images.sectors.education },
+  { num: '05', title: 'Health & Health Systems', desc: 'Health systems strengthening, policy development, and access to quality care.', img: images.sectors.health },
+  { num: '06', title: 'Climate Change & Environmental Sustainability', desc: 'Climate adaptation, mitigation strategies, and sustainable resource management.', img: images.sectors.climate },
+  { num: '07', title: 'Gender, Youth & Social Inclusion', desc: 'Promoting inclusive growth through gender equity and youth empowerment initiatives.', img: images.sectors.inclusion },
+  { num: '08', title: 'Humanitarian Assistance & Resilience', desc: 'Emergency response coordination and building resilient communities in crisis contexts.', img: images.sectors.humanitarian },
+  { num: '09', title: 'Water, Sanitation & Infrastructure', desc: 'WASH programming and infrastructure development for sustainable service delivery.', img: images.sectors.water },
+  { num: '10', title: 'Manufacturing, Trade & Enterprise Development', desc: 'Industrial growth, trade facilitation, and SME development for economic transformation.', img: images.sectors.trade },
+  { num: '11', title: 'Technology & Digital Transformation', desc: 'Digital solutions, ICT for development, and technology adoption across sectors.', img: images.sectors.technology },
+  { num: '12', title: 'Tourism & Hospitality', desc: 'Sustainable tourism development and hospitality sector capacity building.', img: images.sectors.tourism },
+  { num: '13', title: 'Government & Public Sector', desc: 'Public sector reform, governance strengthening, and policy implementation support.', img: images.sectors.government },
+  { num: '14', title: 'International Development & Philanthropy', desc: 'Development partnership coordination and impact-driven philanthropic advisory.', img: images.sectors.development },
 ]
 
 export const approach = [
