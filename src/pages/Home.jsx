@@ -47,7 +47,7 @@ function HomeHero() {
             <div>
               <span className="hero-eyebrow">
                 <span className="line" />
-                Multisectoral management &amp; development consultancy
+                Multisectoral consultancy with decades of specialist expertise
               </span>
               <h1 className="hero-title">
                 <span className="line-w">
@@ -65,10 +65,12 @@ function HomeHero() {
             </div>
             <div className="hero-side">
               <p className="hero-sub">
-                {site.legalName} partners with governments, development
-                organisations, NGOs, foundations, financial institutions and
-                private-sector enterprises to strengthen institutional
-                performance and drive sustainable results.
+                {site.legalName} brings decades of specialist expertise to
+                complex mandates across public and private sectors. From
+                end-to-end strategy development and implementation for private
+                sector clients, to large-scale public sector programmes and
+                multi-country development initiatives, we bridge evidence and
+                decision-making to deliver measurable, sustainable results.
               </p>
               <div className="hero-ctas">
                 <Button to="/contact">Start a conversation</Button>
@@ -121,8 +123,9 @@ function WhoWeAre() {
               <p>{about.partners}</p>
               <p>{about.approach}</p>
               <p>
-                <strong style={{ color: 'var(--navy)' }}>{about.focus}</strong>{' '}
-                - with multidisciplinary teams that span programme management,
+                <strong style={{ color: 'var(--navy)' }}>{about.focus}</strong>
+                with multidisciplinary teams bringing  years of
+                hands-on specialist experience across programme management,
                 MERL, strategy, research, capacity building and private-sector
                 advisory.
               </p>

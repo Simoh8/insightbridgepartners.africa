@@ -33,7 +33,7 @@ export default function Header() {
             </span>
             <span>
               Insight Bridge Partners
-              <small>Turning Evidence into Strategy</small>
+              <small>Decades of specialist expertise</small>
             </span>
           </Link>
 

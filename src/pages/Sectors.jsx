@@ -34,10 +34,11 @@ function SectorNote() {
               }}
             >
               IBP provides cross-sectoral expertise and solutions across fourteen
-              sectors. Our multidisciplinary approach allows us to respond to
-              complex assignments requiring expertise across multiple sectors -
-              combining sector insight with the rigour of evidence-based
-              consulting.
+              sectors with decades of specialist experience. Our multidisciplinary
+              approach allows us to respond to complex assignments requiring
+              expertise across multiple sectors, combining deep sector insight with
+              the rigour of evidence-based consulting and the practical wisdom of
+              hands-on implementation.
             </p>
           </Reveal>
         </div>
@@ -52,7 +53,7 @@ export default function Sectors() {
       <PageHero
         eyebrow="Sectors we serve"
         title="Cross-sectoral expertise for <em>complex mandates</em>"
-        subtitle="IBP delivers across fourteen sectors - from agriculture and financial services to climate, health, technology and public sector."
+        subtitle="IBP delivers across fourteen sectors with decades of specialist experience, from agriculture and financial services to climate, health, technology and public sector."
         image={images.sectors.inclusion.src}
       />
       <section className="sectors">

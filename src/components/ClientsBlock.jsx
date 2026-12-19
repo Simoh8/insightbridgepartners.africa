@@ -23,8 +23,8 @@ export default function ClientsBlock() {
             </div>
             <p>
               From county governments and UN agencies to SACCOs and social
-              enterprises - our clients share one thing: they need expertise
-              that delivers measurable results.
+              enterprises, our clients share one thing: they need decades of
+              specialist expertise that delivers measurable results.
             </p>
           </Reveal>
           <Reveal variant="right">
