@@ -1,7 +1,187 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
 import { site, services } from '../data/site'
 import { Button } from './Reveal'
+
+const serviceOptions = [
+  ...services.map((s) => ({ value: s.title, label: s.title })),
+  { value: 'Something else', label: 'Something else' },
+]
+
+function ServiceDropdown({ id, value, onChange, options, placeholder }) {
+  const [open, setOpen] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(-1)
+  const [openUp, setOpenUp] = useState(false)
+  const rootRef = useRef(null)
+  const triggerRef = useRef(null)
+  const listRef = useRef(null)
+
+  const selectedIndex = options.findIndex((opt) => opt.value === value)
+  const selectedOption = selectedIndex >= 0 ? options[selectedIndex] : null
+
+  const openMenu = () => {
+    const rect = triggerRef.current?.getBoundingClientRect()
+    if (rect) {
+      const spaceBelow = window.innerHeight - rect.bottom
+      const spaceAbove = rect.top
+      setOpenUp(spaceBelow < 280 && spaceAbove > spaceBelow)
+    }
+    setActiveIndex(selectedIndex >= 0 ? selectedIndex : 0)
+    setOpen(true)
+  }
+
+  const closeMenu = (restoreFocus = false) => {
+    setOpen(false)
+    if (restoreFocus) triggerRef.current?.focus()
+  }
+
+  const selectOption = (opt) => {
+    onChange(opt.value)
+    closeMenu(true)
+  }
+
+  useEffect(() => {
+    if (!open) return
+    const onPointerDown = (e) => {
+      if (rootRef.current && !rootRef.current.contains(e.target)) {
+        closeMenu(false)
+      }
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
+  }, [open])
+
+  useEffect(() => {
+    if (!open || activeIndex < 0) return
+    const item = listRef.current?.children[activeIndex]
+    item?.scrollIntoView({ block: 'nearest' })
+  }, [open, activeIndex])
+
+  const onKeyDown = (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      if (!open) {
+        openMenu()
+      } else {
+        setActiveIndex((i) => (i + 1) % options.length)
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      if (!open) {
+        openMenu()
+      } else {
+        setActiveIndex((i) => (i - 1 + options.length) % options.length)
+      }
+    } else if (e.key === 'Home' && open) {
+      e.preventDefault()
+      setActiveIndex(0)
+    } else if (e.key === 'End' && open) {
+      e.preventDefault()
+      setActiveIndex(options.length - 1)
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      if (!open) {
+        openMenu()
+      } else if (activeIndex >= 0 && options[activeIndex]) {
+        selectOption(options[activeIndex])
+      }
+    } else if (e.key === 'Escape' && open) {
+      e.preventDefault()
+      closeMenu(true)
+    } else if (e.key === 'Tab' && open) {
+      closeMenu(false)
+    }
+  }
+
+  const listboxId = `${id}-listbox`
+
+  return (
+    <div
+      ref={rootRef}
+      className={`custom-select${open ? ' open' : ''}${openUp ? ' open-up' : ''}`}
+    >
+      <button
+        ref={triggerRef}
+        id={id}
+        type="button"
+        className={`custom-select-trigger${selectedOption ? ' has-value' : ''}`}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listboxId}
+        aria-activedescendant={
+          open && activeIndex >= 0 ? `${id}-opt-${activeIndex}` : undefined
+        }
+        onClick={() => (open ? closeMenu(false) : openMenu())}
+        onKeyDown={onKeyDown}
+      >
+        <span className="custom-select-value">
+          {selectedOption ? selectedOption.label : placeholder}
+        </span>
+        <svg
+          className="custom-select-chevron"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+
+      {open && (
+        <ul
+          ref={listRef}
+          id={listboxId}
+          role="listbox"
+          className="custom-select-menu"
+        >
+          {options.map((opt, idx) => {
+            const isSelected = opt.value === value
+            const isActive = idx === activeIndex
+            return (
+              <li
+                key={opt.value}
+                id={`${id}-opt-${idx}`}
+                role="option"
+                aria-selected={isSelected}
+                className={`custom-select-option${isSelected ? ' selected' : ''}${isActive ? ' active' : ''}`}
+                onMouseEnter={() => setActiveIndex(idx)}
+                onClick={() => selectOption(opt)}
+              >
+                <span className="custom-select-option-label">{opt.label}</span>
+                {isSelected && (
+                  <svg
+                    className="custom-select-check"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3.5 8.5l3 3 6-6.5"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </div>
+  )
+}
 
 /**
  * Contact form - sends email directly via EmailJS
@@ -90,15 +270,13 @@ export default function ContactForm() {
         </div>
         <div className="field">
           <label htmlFor="cf-service">Area of interest</label>
-          <select id="cf-service" value={form.service} onChange={set('service')} className="service-select">
-            <option value="" disabled>Select a service…</option>
-            {services.map((s) => (
-              <option key={s.num} value={s.title}>
-                {s.title}
-              </option>
-            ))}
-            <option value="Something else">Something else</option>
-          </select>
+          <ServiceDropdown
+            id="cf-service"
+            value={form.service}
+            onChange={(val) => setForm((f) => ({ ...f, service: val }))}
+            options={serviceOptions}
+            placeholder="Select a service…"
+          />
         </div>
       </div>
       <div className="field">
