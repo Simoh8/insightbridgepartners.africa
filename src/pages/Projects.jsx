@@ -1,16 +1,18 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import Reveal, { Eyebrow, PageHero } from '../components/Reveal'
 import ApproachSteps from '../components/ApproachSteps'
 import CTASection from '../components/CTASection'
 import OptimizedImage from '../components/OptimizedImage'
-import { images, projects } from '../data/site'
+import { projects, u } from '../data/site'
+import { usePageTitle } from '../hooks/usePageTitle'
 
-function ProjectCard({ project, index }) {
+export function ProjectCard({ project, index }) {
   const [isExpanded, setIsExpanded] = useState(false)
 
   return (
-    <Reveal stagger className="project-card" key={project.id} style={{ animationDelay: `${index * 100}ms` }}>
-      <div className="project-visual">
+    <Reveal stagger className="project-card" key={project.id} style={{ animationDelay: `${index * 60}ms` }}>
+      <Link to={`/projects/${project.id}`} className="project-visual">
         <div className="project-img-wrapper">
           <OptimizedImage
             src={project.img}
@@ -22,17 +24,20 @@ function ProjectCard({ project, index }) {
             <span className="project-num">{project.num}</span>
           </div>
         </div>
-      </div>
+      </Link>
       <div className="project-content">
         <div className="project-meta">
           <span className="project-client">{project.client}</span>
           <span className="project-year">{project.year}</span>
         </div>
-        <h3>{project.title}</h3>
+        <h3>
+          <Link to={`/projects/${project.id}`}>{project.title}</Link>
+        </h3>
         <div className="project-location">
           <span className="location-icon">◈</span>
           {project.location}
         </div>
+        <p className="project-role">{project.role}</p>
         <p className="project-desc">{project.desc}</p>
 
         <div className="project-tags">
@@ -41,17 +46,24 @@ function ProjectCard({ project, index }) {
           ))}
         </div>
 
-        <div className={`project-outcomes ${isExpanded ? 'expanded' : ''}`}>
-          <h4>Key Outcomes</h4>
-          <p>{project.outcomes}</p>
-        </div>
+        {isExpanded && (
+          <div className="project-outcomes expanded">
+            <h4>Key Outcomes</h4>
+            <p>{project.outcomes}</p>
+          </div>
+        )}
 
-        <button
-          className="expand-btn"
-          onClick={() => setIsExpanded(!isExpanded)}
-        >
-          {isExpanded ? 'Show less' : 'View key outcomes →'}
-        </button>
+        <div className="project-actions">
+          <Link to={`/projects/${project.id}`} className="expand-btn as-link">
+            View project →
+          </Link>
+          <button
+            className="expand-btn as-ghost"
+            onClick={() => setIsExpanded(!isExpanded)}
+          >
+            {isExpanded ? 'Hide outcomes' : 'Key outcomes'}
+          </button>
+        </div>
       </div>
     </Reveal>
   )
@@ -63,7 +75,7 @@ function StatsBanner() {
       <div className="wrap">
         <Reveal className="stats-grid">
           <div className="stat-item">
-            <div className="stat-num">8+</div>
+            <div className="stat-num">8</div>
             <div className="stat-label">Featured Projects</div>
           </div>
           <div className="stat-item">
@@ -71,7 +83,7 @@ function StatsBanner() {
             <div className="stat-label">Portfolio Value</div>
           </div>
           <div className="stat-item">
-            <div className="stat-num">9+</div>
+            <div className="stat-num">7</div>
             <div className="stat-label">Countries</div>
           </div>
           <div className="stat-item">
@@ -109,10 +121,11 @@ function ProjectFilters({ activeFilter, setActiveFilter }) {
 }
 
 export default function Projects() {
+  usePageTitle('Projects — Insight Bridge Partners')
   const [activeFilter, setActiveFilter] = useState('all')
 
-  const filteredProjects = activeFilter === 'all' 
-    ? projects 
+  const filteredProjects = activeFilter === 'all'
+    ? projects
     : projects.filter(project => project.category === activeFilter)
 
   return (
@@ -120,8 +133,8 @@ export default function Projects() {
       <PageHero
         eyebrow="Our Work"
         title="Featured <em>Projects</em>"
-        subtitle="A selection of our recent assignments across programme management, MERL, strategy development, and private sector advisory."
-        image={images.strategy.src}
+        subtitle="A selection of assignments led by our Founder, including work delivered through partner firms and in previous roles."
+        image={u('photo-1460925895917-afdab827c52f', 1600)}
       />
       <StatsBanner />
       <section className="projects-section">
@@ -142,10 +155,10 @@ export default function Projects() {
               Making <em style={{ color: 'var(--gold)' }}>measurable impact</em>
             </h2>
             <p style={{ color: 'var(--slate)', fontSize: 16, lineHeight: 1.85, maxWidth: 720 }}>
-              Our portfolio reflects 17+ years of hands-on experience across complex, 
-              multi-stakeholder mandates in African and international markets. From 
-              longitudinal impact tracking and multi-country programme management to 
-              corporate strategy development and humanitarian programming, we deliver 
+              Our portfolio reflects 17+ years of hands-on experience across complex,
+              multi-stakeholder mandates in African and international markets. From
+              longitudinal impact tracking and multi-country programme management to
+              corporate strategy development and humanitarian programming, we deliver
               evidence-based results that stand up to scrutiny.
             </p>
           </Reveal>

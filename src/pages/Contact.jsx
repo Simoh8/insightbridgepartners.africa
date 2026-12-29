@@ -1,6 +1,7 @@
-import Reveal, { Eyebrow, Button, PageHero } from '../components/Reveal'
+import Reveal, { Eyebrow, PageHero } from '../components/Reveal'
 import ContactForm from '../components/ContactForm'
 import { images, site } from '../data/site'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function ContactInfo() {
   return (
@@ -39,7 +40,7 @@ function ContactInfo() {
           <div className="ci">◈</div>
           <div>
             <div className="ck">Office</div>
-            <div className="cv">{site.location}</div>
+            <div className="cv">{site.address}</div>
           </div>
         </div>
         <div className="contact-channel">
@@ -60,14 +61,14 @@ function ContactInfo() {
             </a>
           </div>
         </div>
-        <div style={{ marginTop: 40 }}>
-          <Button
-            href={`mailto:${site.email}`}
-            variant="dark"
-            arrow={false}
-          >
-            {site.email}
-          </Button>
+        <div className="contact-map">
+          <iframe
+            title="Insight Bridge Partners office location - Nairobi, Kenya"
+            src="https://www.google.com/maps?q=Nairobi,+Kenya&output=embed"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         </div>
       </div>
     </Reveal>
@@ -75,6 +76,7 @@ function ContactInfo() {
 }
 
 export default function Contact() {
+  usePageTitle('Contact — Insight Bridge Partners')
   return (
     <>
       <PageHero

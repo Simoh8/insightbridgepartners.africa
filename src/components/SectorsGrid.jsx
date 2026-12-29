@@ -1,9 +1,20 @@
 import { Link } from 'react-router-dom'
 import Reveal, { Eyebrow } from './Reveal'
 import OptimizedImage from './OptimizedImage'
-import { sectors, images } from '../data/site'
+import { sectors } from '../data/site'
 
-export function SectorsContent({ showHeader = true }) {
+// Sector -> related project for the Sectors page links.
+const sectorProjects = {
+  'Health systems': 'ampath',
+  'Education and TVET': 'kefep',
+  'Agriculture, fisheries and food systems': 'laq-aquaculture',
+  'Financial inclusion and enterprise': 'easetrade',
+  'Humanitarian and refugee programmes': 'spark',
+  'Gender, youth and inclusion': 'amahoro',
+  'Climate resilience and WASH': 'laq-aquaculture',
+}
+
+export function SectorsContent({ showHeader = true, linkTo = '/sectors' }) {
   return (
     <div className="wrap">
       {showHeader && (
@@ -11,40 +22,36 @@ export function SectorsContent({ showHeader = true }) {
           <Reveal>
             <Eyebrow>Sectors we serve</Eyebrow>
             <h2>
-              Fourteen sectors, <em>one multidisciplinary team</em>
+              Seven sectors, <em>deep contextual expertise</em>
             </h2>
           </Reveal>
           <Reveal variant="right">
             <div className="right">
-              Our multidisciplinary approach with 17+ years of specialist
-              experience allows us to respond to complex assignments requiring
-              expertise across multiple sectors.
+              Our Founder has worked on programmes across health, education,
+              agriculture, finance, humanitarian response, inclusion and
+              climate resilience in seven African countries.
             </div>
           </Reveal>
         </div>
       )}
       <Reveal stagger className="sec-grid">
-        {sectors.map((s, i) => {
-          const sectorImg = images.sectors[Object.keys(images.sectors)[i]]
+        {sectors.map((s) => {
+          const to =
+            linkTo === 'projects'
+              ? `/projects/${sectorProjects[s.title] || 'easetrade'}`
+              : linkTo
           return (
-            <Link
-              key={s.num}
-              to="/sectors"
-              className={`sec-tile${i === 0 ? ' wide' : ''}`}
-            >
+            <Link key={s.num} to={to} className="sec-tile">
               <div className="bg">
                 <OptimizedImage
                   src={s.img}
-                  srcset={sectorImg?.srcset}
                   alt={s.title}
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   loading="lazy"
                 />
               </div>
-              <span className="idx">{s.num}</span>
               <div className="content">
                 <h3>{s.title}</h3>
-                <p>{s.desc}</p>
               </div>
             </Link>
           )
@@ -52,9 +59,8 @@ export function SectorsContent({ showHeader = true }) {
         <div className="sec-extra-tile">
           <h3>Working across sectors?</h3>
           <p>
-            Many of our assignments span multiple sectors. With 17+ years of
-            specialist experience, tell us what you are trying to achieve and
-            we will scope a multidisciplinary team that fits.
+            Many of our assignments span multiple sectors. Tell us what you
+            are trying to achieve and we will scope the right specialists.
           </p>
           <Link to="/contact">Talk to us →</Link>
         </div>

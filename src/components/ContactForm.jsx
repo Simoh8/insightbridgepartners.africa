@@ -198,6 +198,7 @@ export default function ContactForm() {
     organisation: '',
     service: '',
     message: '',
+    website: '', // honeypot - bots fill this, humans never see it
   })
 
   useEffect(() => {
@@ -212,6 +213,13 @@ export default function ContactForm() {
     e.preventDefault()
     setSent(false)
     setErrorMsg('')
+
+    // Honeypot: silently accept bot submissions without sending anything.
+    if (form.website) {
+      setSent(true)
+      setForm({ name: '', email: '', organisation: '', service: '', message: '', website: '' })
+      return
+    }
 
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
@@ -248,7 +256,7 @@ export default function ContactForm() {
       )
       setSent(true)
       setShowToast(true)
-      setForm({ name: '', email: '', organisation: '', service: '', message: '' })
+      setForm({ name: '', email: '', organisation: '', service: '', message: '', website: '' })
     } catch (error) {
       console.error('Failed to send email:', error)
       const detail = error?.text || error?.message
@@ -352,6 +360,18 @@ export default function ContactForm() {
           />
         </div>
       </div>
+      <div className="field hp-field" aria-hidden="true">
+        <label htmlFor="cf-website">Website</label>
+        <input
+          id="cf-website"
+          type="text"
+          name="website"
+          value={form.website}
+          onChange={set('website')}
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
       <div className="field">
         <label htmlFor="cf-msg">How can we help? *</label>
         <textarea
@@ -366,13 +386,13 @@ export default function ContactForm() {
         {loading ? 'Sending...' : 'Send message'}
       </Button>
       <p className="form-note">
-        Your message will be sent directly to {site.email}. Prefer to talk?
-        Call {site.phoneDisplay} or{' '}
+        Your message goes straight to our team. Prefer to talk? Call{' '}
+        {site.phoneDisplay} or{' '}
         <a
           href={`https://wa.me/${site.whatsapp}`}
           target="_blank"
           rel="noreferrer"
-          style={{ color: 'var(--gold)', fontWeight: 600 }}
+          style={{ color: 'var(--gold-deep)', fontWeight: 600 }}
         >
           message us on WhatsApp
         </a>

@@ -1,45 +1,31 @@
-import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal, { Eyebrow, Button } from '../components/Reveal'
-import { ServicesHead, ServicesList } from '../components/ServicesSection'
+import ServiceCards from '../components/ServiceCards'
 import SectorsGrid from '../components/SectorsGrid'
 import ApproachSteps from '../components/ApproachSteps'
-import ClientsBlock from '../components/ClientsBlock'
-import ImpactStrip from '../components/ImpactStrip'
+import PartnersBand from '../components/PartnersBand'
+import NumbersStrip from '../components/NumbersStrip'
+import FeaturedProjects from '../components/FeaturedProjects'
+import AfricaMap from '../components/AfricaMap'
 import CTASection from '../components/CTASection'
 import OptimizedImage from '../components/OptimizedImage'
-import { about, images, site } from '../data/site'
+import { about, founderStatement, images, site } from '../data/site'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function HomeHero() {
-  const imgRef = useRef(null)
-
-  useEffect(() => {
-    let raf = null
-    const onScroll = () => {
-      if (raf) return
-      raf = requestAnimationFrame(() => {
-        raf = null
-        if (imgRef.current) {
-          const p = Math.min(window.scrollY * 0.35, 200)
-          imgRef.current.style.transform = `translateY(${p}px) scale(1.1)`
-        }
-      })
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      if (raf) cancelAnimationFrame(raf)
-    }
-  }, [])
-
   return (
     <section className="hero" id="home">
       <div className="hero-bg">
-        <div
-          className="img"
-          ref={imgRef}
-          style={{ backgroundImage: `url(${images.hero.src})` }}
-        />
+        {images.hero.slides.map((src, i) => (
+          <div
+            key={src}
+            className="hero-slide"
+            style={{
+              backgroundImage: `url(${src})`,
+              animationDelay: `${i * 4}s`,
+            }}
+          />
+        ))}
       </div>
       <div className="hero-inner">
         <div className="wrap">
@@ -47,7 +33,7 @@ function HomeHero() {
             <div>
               <span className="hero-eyebrow">
                 <span className="line" />
-                Multisectoral consultancy with 17+ years of specialist expertise
+                {site.tagline}
               </span>
               <h1 className="hero-title">
                 <span className="line-w">
@@ -64,18 +50,11 @@ function HomeHero() {
               </h1>
             </div>
             <div className="hero-side">
-              <p className="hero-sub">
-                {site.legalName} brings 17+ years of specialist expertise to
-                complex mandates across public and private sectors. From
-                end-to-end strategy development and implementation for private
-                sector clients, to large-scale public sector programmes and
-                multi-country development initiatives, we bridge evidence and
-                decision-making to deliver measurable, sustainable results.
-              </p>
+              <p className="hero-sub hero-mandate">{site.mandate}</p>
               <div className="hero-ctas">
-                <Button to="/contact">Start a conversation</Button>
-                <Button to="/services" variant="ghost" arrow={false}>
-                  Explore our work
+                <Button to="/projects">See our work</Button>
+                <Button to="/contact" variant="ghost" arrow={false}>
+                  Talk to us
                 </Button>
               </div>
             </div>
@@ -100,14 +79,14 @@ function WhoWeAre() {
               className="main"
               src={images.who.src}
               srcset={images.who.srcset}
-              alt="Evidence-led collaboration across African contexts"
+              alt="A professional at work - stock photography"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
             <div className="tag-card">
-              <div className="k">Evidence → Strategy</div>
+              <div className="k">Founded 2025</div>
               <div className="v">
-                Connecting insight with the decisions that drive measurable
-                results.
+                On {site.founder.name}&apos;s 17+ years of hands-on experience
+                across African and international markets.
               </div>
             </div>
           </Reveal>
@@ -115,34 +94,18 @@ function WhoWeAre() {
             <Reveal variant="right">
               <Eyebrow>Who we are</Eyebrow>
               <h2>
-                Bridging evidence and <em>decision-making</em>
+                A young firm, <em>senior experience</em>
               </h2>
-              <p className="lead">
-                {about.intro}
-              </p>
+              <blockquote className="founder-quote">
+                {founderStatement}
+              </blockquote>
               <p>{about.partners}</p>
-              <p>{about.approach}</p>
               <p>
                 <strong style={{ color: 'var(--navy)' }}>{about.focus}</strong>
-                with multidisciplinary teams bringing 17+ years of
-                hands-on specialist experience across programme management,
-                MERL, strategy, research, capacity building and private-sector
-                advisory.
               </p>
-              <div className="who-meta">
-                <div className="m">
-                  <div className="k">Multisectoral</div>
-                  <div className="v">06 service areas</div>
-                </div>
-                <div className="m">
-                  <div className="k">Evidence-driven</div>
-                  <div className="v">Research &amp; MERL</div>
-                </div>
-                <div className="m">
-                  <div className="k">Pan-African</div>
-                  <div className="v">Kenya to international</div>
-                </div>
-              </div>
+              <Link to="/about" className="meet-founder">
+                Meet the Founder →
+              </Link>
             </Reveal>
           </div>
         </div>
@@ -151,41 +114,55 @@ function WhoWeAre() {
   )
 }
 
-function ServicesSection() {
+/** Evidence → Strategy → Results flow with icons. */
+function FlowStrip() {
+  const steps = [
+    {
+      label: 'Evidence',
+      ic: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" strokeLinecap="round" /></svg>
+      ),
+    },
+    {
+      label: 'Strategy',
+      ic: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5 5-2z" strokeLinejoin="round" /></svg>
+      ),
+    },
+    {
+      label: 'Results',
+      ic: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" strokeLinecap="round" /></svg>
+      ),
+    },
+  ]
   return (
-    <section className="services" id="services">
-      <div className="wrap">
-        <ServicesHead />
-        <ServicesList />
-        <Reveal style={{ marginTop: 50 }}>
-          <Link
-            to="/services"
-            style={{
-              fontSize: 12,
-              fontWeight: 600,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              color: 'var(--gold)',
-            }}
-          >
-            View all services in detail →
-          </Link>
-        </Reveal>
-      </div>
-    </section>
+    <div className="flow-strip">
+      {steps.map((s, i) => (
+        <span className="flow-step" key={s.label}>
+          {i > 0 && <span className="flow-arrow">→</span>}
+          <span className="flow-ic">{s.ic}</span>
+          {s.label}
+        </span>
+      ))}
+    </div>
   )
 }
 
 export default function Home() {
+  usePageTitle('Insight Bridge Partners — Turning evidence into strategy. Strategy into results.')
   return (
     <>
       <HomeHero />
+      <NumbersStrip />
+      <FlowStrip />
       <WhoWeAre />
-      <ServicesSection />
+      <FeaturedProjects />
+      <ServiceCards />
       <SectorsGrid />
-      <ApproachSteps />
-      <ClientsBlock />
-      <ImpactStrip />
+      <AfricaMap />
+      <PartnersBand />
+      <ApproachSteps compact />
       <CTASection />
     </>
   )

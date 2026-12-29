@@ -28,13 +28,7 @@ export default function Header() {
       <div className="wrap">
         <nav>
           <Link to="/" className="brand" onClick={() => setOpen(false)}>
-            <span className="mark">
-              <LogoMark />
-            </span>
-            <span>
-              Insight Bridge Partners
-              <small>Decades of specialist expertise</small>
-            </span>
+            <LogoMark height={40} />
           </Link>
 
           <div className={`menu${open ? ' open' : ''}`}>

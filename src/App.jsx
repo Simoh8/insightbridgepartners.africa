@@ -8,6 +8,7 @@ import About from './pages/About'
 import Services from './pages/Services'
 import Sectors from './pages/Sectors'
 import Projects from './pages/Projects'
+import ProjectDetail from './pages/ProjectDetail'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
 
@@ -55,6 +56,7 @@ export default function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/sectors" element={<Sectors />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:id" element={<ProjectDetail />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

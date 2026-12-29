@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import { Button } from '../components/Reveal'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 export default function NotFound() {
+  usePageTitle('Page not found — Insight Bridge Partners')
   return (
     <div className="notfound">
       <div>

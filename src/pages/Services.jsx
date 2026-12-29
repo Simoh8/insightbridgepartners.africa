@@ -3,6 +3,7 @@ import ApproachSteps from '../components/ApproachSteps'
 import CTASection from '../components/CTASection'
 import OptimizedImage from '../components/OptimizedImage'
 import { images, services } from '../data/site'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function ServiceDetail({ s }) {
   return (
@@ -61,14 +62,12 @@ function Multidisciplinary() {
               Most complex assignments do not fit neatly into a single service
               line. IBP's integrated model means your programme management,
               MERL, strategy and capacity work is delivered by one team that
-              shares context, data and accountability, bringing 17+ years of
-              specialist experience to bear on your most challenging mandates.
+              shares context, data and accountability.
             </p>
             <p>
-              You get a single point of responsibility, multidisciplinary
-              expertise on tap with 17+ years of hands-on practitioner
-              experience, and reporting that connects activity to outcomes, from
-              inception to close-out and beyond.
+              You get a single point of responsibility, the right specialists
+              for the mandate, and reporting that connects activity to
+              outcomes, from inception to close-out and beyond.
             </p>
             <ul className="check-list">
               <li>
@@ -95,12 +94,13 @@ function Multidisciplinary() {
 }
 
 export default function Services() {
+  usePageTitle('Services — Insight Bridge Partners')
   return (
     <>
       <PageHero
         eyebrow="Core service areas"
         title="Six disciplines, <em>one evidence-led partner</em>"
-        subtitle="Strategic advisory, programme management, research, monitoring evaluation and learning, organisational development and business advisory, designed around measurable results with 17+ years of specialist expertise."
+        subtitle="Strategic advisory, programme management, research, monitoring evaluation and learning, organisational development and business advisory, designed around measurable results."
         image={images.aboutTeam.src}
       />
       <ServiceCards />
